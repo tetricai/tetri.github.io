@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Extract a Small Color Palette in Your Browser | Tetri Blog</title><meta name="description" content="Try a local image palette tool that samples a PNG or JPEG, groups similar RGB values and exports its most common color buckets as JSON."><meta name="author" content="tetricai"><link rel="canonical" href="https://tetricai.github.io/tetri.github.io/blog/browser-image-palette/"><meta property="og:url" content="https://tetricai.github.io/tetri.github.io/blog/browser-image-palette/"><meta property="og:title" content="Extract a Small Color Palette in Your Browser"><meta property="og:description" content="Try a local image palette tool that samples a PNG or JPEG, groups similar RGB values and exports its most common color buckets as JSON."><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><style>
+    :root{color-scheme:light;--paper:#faf9f5;--ink:#242b26;--muted:#657067;--green:#345a40;--line:#dce0d5;--soft:#edf1e8}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9}a{color:var(--green);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #8fa680;outline-offset:5px}.skip{position:absolute;left:12px;top:-80px;background:white;padding:8px 16px;z-index:9}.skip:focus{top:12px}.wrap{max-width:1120px;margin:auto;padding:0 36px}.top{display:flex;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:22px;border-bottom:1px solid var(--line)}.brand{font-size:19px;font-weight:750;text-decoration:none;letter-spacing:-.5px}.brand span{color:var(--muted);font-weight:400;margin-left:8px}.top nav{font-size:13px;display:flex;gap:24px}.top nav a{text-decoration:none}.hero{padding:64px 0 40px;max-width:850px}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--green);font-weight:650}.hero h1{font-size:clamp(30px,4vw,48px);font-weight:720;line-height:1.35;letter-spacing:-1.3px;margin:18px 0 22px}.hero .lead{font-size:18px;color:var(--muted);max-width:710px;line-height:1.85}.meta{font-size:12px;color:var(--muted);margin-top:23px;display:flex;gap:18px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:minmax(0,790px) 180px;gap:64px;align-items:start}article{min-width:0;padding-bottom:64px}article>section{margin-top:42px}h2{font-size:25px;line-height:1.55;margin:0 0 18px;letter-spacing:-.4px}h3{font-size:19px;margin:28px 0 10px}p{margin:0 0 18px}strong{font-weight:680}.note{padding:20px 24px;background:var(--soft);border-left:3px solid #819571;font-size:14px;margin:0 0 30px}.note p:last-child{margin-bottom:0}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.choice{padding:18px;border:1px solid var(--line);border-radius:8px}.choice small{font-size:11px;color:var(--muted)}.choice strong{display:block;font-size:15px;margin:5px 0}.choice p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:20px 0}.table-wrap:focus-visible{outline:3px solid #8fa680}table{border-collapse:collapse;width:100%;font-size:13px;min-width:620px;text-align:left}caption{text-align:left;padding:13px 16px;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:650;font-size:12px}td,th{padding:15px 16px;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.85}tr:last-child td{border-bottom:0}td:first-child{min-width:114px;font-weight:650}td:nth-child(2){min-width:190px}td:nth-child(3){min-width:95px}.source{font-size:12px;color:var(--muted)}.toc{position:sticky;top:28px;padding-top:6px;font-size:12px}.toc .label{font-size:11px;letter-spacing:1.5px;color:var(--muted);margin-bottom:12px}.toc a{display:block;text-decoration:none;padding:6px 0;color:var(--muted)}.toc a:hover{color:var(--green)}.toc .issue{margin-top:25px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);line-height:1.8}ul,ol{padding-left:22px;margin:0 0 20px}li{padding-left:4px;margin-bottom:8px}.faq{border-top:1px solid var(--line);padding:20px 0 4px}.faq h3{font-size:17px;margin:0 0 10px}.faq p{font-size:14px}.sources{font-size:13px;columns:2;column-gap:30px}.sources li{break-inside:avoid;margin-bottom:10px}footer{border-top:1px solid var(--line);padding:26px 0 36px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}.back{font-size:13px}section{scroll-margin-top:25px}
+    @media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.toc{display:none}.hero{padding-top:44px}.wrap{max-width:860px}}
+    @media(max-width:600px){.wrap{padding-left:20px;padding-right:20px}.top{padding-top:18px;padding-bottom:18px}.brand{font-size:17px}.brand span{margin-left:5px}.top nav{gap:14px;font-size:12px}.hero{padding:35px 0 28px}.hero h1{letter-spacing:-.7px;margin-top:14px}.hero .lead{font-size:16px}.choices{grid-template-columns:1fr}.choice{padding:14px 17px}.choice strong{margin:2px 0}.note{padding:16px 18px}h2{font-size:22px}article>section{margin-top:34px}.sources{columns:1}footer{display:block}footer div+div{margin-top:6px}.table-wrap{margin-left:-4px;margin-right:-4px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.top nav,.toc,.skip{display:none}.layout{display:block}.wrap{max-width:none;padding:0}.hero{padding:20px 0}body{background:white;font-size:11pt}.table-wrap{overflow:visible}table{min-width:0}a{color:inherit}.choices{break-inside:avoid}}
+  pre{overflow:auto;padding:18px;background:#edf1e8;border:1px solid #dce0d5;border-radius:8px;font-size:13px;line-height:1.65;max-width:100%}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}blockquote{margin:20px 0;padding:18px 24px;border-left:3px solid #819571;background:#edf1e8}.hero h1{text-wrap:balance}.palette-tool{border:1px solid var(--line);border-radius:10px;padding:22px;margin:22px 0;background:#fffefa}.tool-controls{display:flex;align-items:end;flex-wrap:wrap;gap:14px}.tool-controls label.file-picker{position:relative;display:block;font-size:13px;padding:8px 12px;border:1px solid #819571;border-radius:6px;background:var(--soft);color:var(--green);cursor:pointer}.file-picker:focus-within{outline:3px solid #8fa680;outline-offset:3px}#image-file{position:absolute;opacity:0;width:1px;height:1px;left:0;top:0}button,#palette-download{font:inherit;font-size:13px;padding:8px 12px;border:1px solid #819571;border-radius:6px;background:var(--soft);color:var(--green);cursor:pointer}button:disabled{opacity:.6;cursor:wait}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #8fa680;outline-offset:3px}#palette-download[aria-disabled="true"]{opacity:.5;cursor:default}#palette-status{font-size:13px;color:var(--muted);margin:18px 0}.tool-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}#sample-canvas{display:block;width:100%;height:auto;max-width:300px;border:1px solid var(--line);background:repeating-conic-gradient(#eee 0% 25%,#fff 0% 50%) 0 0/16px 16px;image-rendering:pixelated}#palette-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}#palette-list li{display:flex;align-items:center;gap:10px;font-size:13px;padding:0;margin:0}.chip{width:34px;height:34px;flex:0 0 34px;border:1px solid #aeb5a9;border-radius:5px}.palette-tool details{margin-top:18px;min-width:0}.palette-tool summary{cursor:pointer;font-size:13px}.palette-tool pre{font-size:12px}@media(max-width:600px){.palette-tool{padding:16px}.tool-grid{grid-template-columns:minmax(0,1fr)}#sample-canvas{max-width:260px}.tool-controls{gap:12px}}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Extract a Small Color Palette in Your Browser", "description": "Try a local image palette tool that samples a PNG or JPEG, groups similar RGB values and exports its most common color buckets as JSON.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "inLanguage": "en", "author": {"@type": "Person", "name": "tetricai", "url": "https://github.com/tetricai"}, "mainEntityOfPage": "https://tetricai.github.io/tetri.github.io/blog/browser-image-palette/"}</script></head><body><a class="skip" href="#article">Skip to content</a><div class="wrap"><header class="top"><a class="brand" href="../">Tetri<span>Blog</span></a><nav aria-label="Main navigation"><a href="../">Articles</a><a href="../../">Todo list ↗</a><a href="https://github.com/tetricai">GitHub ↗</a></nav></header><div class="hero"><div class="eyebrow">BROWSER PROJECT / A HANDFUL OF COLORS</div><h1>Extract a Small Color Palette in Your Browser</h1><p class="lead">Choose an image, sample its pixels and turn common color groups into a small set of swatches. Try the working tool and inspect its JSON output.</p><div class="meta"><span>By tetricai</span><time datetime="2026-12-24">Published / checked: December 24, 2026</time><span>Canvas · Color buckets · Local files</span></div></div><div class="layout"><article id="article"><div class="note"><p><strong>A working browser project.</strong> The tool below reads a selected image in this page and builds an approximate palette. Its sample is an authored color-block fixture. No AI model generates or evaluates the colors.</p></div>
+<section id="try"><h2>Try the palette extractor</h2><p>Start with the sample, then choose a static PNG or JPEG of your own. The input limit is 10 MiB. The preview is the small canvas actually analyzed, enlarged here so you can see it. The script contains no image-upload request.</p>
+<div class="palette-tool"><div class="tool-controls"><label class="file-picker" for="image-file">Choose image<input id="image-file" aria-label="Choose a PNG or JPEG" type="file" accept="image/png,image/jpeg"></label><button id="load-sample" type="button">Load sample</button><a id="palette-download" download="palette.json" aria-disabled="true">Download JSON</a></div><p id="palette-status" role="status" aria-live="polite">Loading the sample…</p><div class="tool-grid"><div><canvas id="sample-canvas" width="96" height="64" role="img" aria-label="Image sample used for palette extraction"></canvas><p class="source">Preview: sampled image, not the original resolution.</p></div><ul id="palette-list" aria-label="Most common color buckets"></ul></div><details><summary>Inspect palette JSON</summary><pre><code id="palette-json"></code></pre></details><noscript><p>Enable JavaScript to run this tool. The explanation below is readable without it.</p></noscript></div>
+<p>Each result shows a hex color and the percentage of retained sample pixels assigned to its bucket. At most six buckets are displayed. Their percentages can add up to less than 100% when the image contains more than six occupied buckets.</p></section>
+<section id="use"><h2>A quick starting point for a visual project</h2><p>A reference image can suggest a useful family of colors for a small website, presentation or illustration. Looking at its frequent colors gives you something concrete to experiment with: a background, a few supporting tones and perhaps a contrasting accent.</p><p>This tool answers a narrow question: which coarse RGB groups occupy the most pixels in a small version of the image? A color that covers little area can still be the most memorable part of a picture. You may want to choose that accent by eye even when it does not appear in the top six.</p><p>It also works as a planning aid for AI-image variations. You can compare their broad color balance, then inspect the originals to decide which composition you prefer. The palette does not establish image quality, style similarity or whether a prompt was followed.</p></section>
+<section id="pipeline"><h2>From a selected file to a few swatches</h2><p>The implementation has three main steps. First, <a href="https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static"><code>URL.createObjectURL</code></a> gives the selected file a temporary blob URL that an image element can decode. That URL refers to the file object; the demo does not send the image to an analysis service. The file URL is revoked after decoding and sampling.</p><p>Next, <a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage"><code>drawImage</code></a> draws the decoded image into a canvas whose longest side is at most 96 pixels. Smaller images are not enlarged for analysis. Both dimensions use the same scale factor, followed by integer rounding.</p><p>Finally, <a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData"><code>getImageData</code></a> reads the sample’s pixel data. For the ordinary 8-bit RGBA data used here, each pixel contributes red, green, blue and alpha values. The script skips pixels whose alpha is below 128, then counts the rest.</p><p>Semitransparent pixels at or above that threshold each count once. Their contribution is not weighted by opacity. The preview uses a checkerboard behind the canvas to make transparency visible; those background squares are CSS and are not part of the analyzed pixels.</p></section>
+<section id="buckets"><h2>Why a bucket is not an exact color match</h2><p>A photograph can contain many nearly identical colors. Counting every exact RGB triplet would often split a broad surface into a long list of tiny entries. This demo groups channel values into bands of 32: 0–31, 32–63 and so on.</p><p>That gives eight bands per channel and at most 8 × 8 × 8 = 512 possible RGB buckets. Inside each occupied bucket, the script counts pixels and sums their channel values. The swatch is the rounded mean of those values, rather than the center of the bucket.</p><pre><code>for (let i = 0; i &lt; rgba.length; i += 4) {
+  if (rgba[i + 3] &lt; 128) continue;
+  const r = rgba[i], g = rgba[i + 1], b = rgba[i + 2];
+  const key = ((r &gt;&gt; 5) &lt;&lt; 6) | ((g &gt;&gt; 5) &lt;&lt; 3) | (b &gt;&gt; 5);
+  // Count this bucket and add r, g, b to its running totals.
+}
+// Sort buckets by count, then show each bucket&#x27;s mean RGB color.</code></pre><p>The bit shifts keep the top three bits of each channel and pack the three band numbers into one key. For example, red values 64 and 95 fall into the same red band, while 95 and 96 cross a boundary. The other two channels affect the full bucket key as well.</p><p>This is intentionally simple grouping. It does not cluster colors by human-perceived distance. Two visually close colors can fall into separate buckets, and a displayed average may not be an exact pixel color from the source.</p></section>
+<section id="checks"><h2>What the checks establish</h2><p>The built-in fixture is 96 × 64 pixels. Half is <code>#345a40</code>, a quarter is <code>#e7a16b</code> and a quarter is <code>#faf9f5</code>. In the browser check, the demo returned all 6,144 pixels and those three colors with shares of 50%, 25% and 25%.</p><p>A separate authored 4 × 1 PNG checked transparency and bucket averaging. Two opaque red-band pixels, with red values 64 and 94, shared a bucket and produced <code>#4f0000</code>. One opaque green pixel formed the other bucket. A fully transparent pixel was ignored. The result retained three pixels, with shares of 66.67% and 33.33%.</p><p>Those fixtures check specific behavior of this implementation. They do not benchmark color accuracy on photographs, wide-gamut images, HDR content or other browsers. The JSON download preserves the sample dimensions, retained and ignored counts, grouping settings and displayed colors so you can inspect what was calculated.</p></section>
+<section id="limits"><h2>Read the palette as a sketch</h2><p>Downsampling can blend neighboring colors. A small, bright detail may disappear from a 96-pixel sample, and a large neutral background can dominate the result. Crop the reference deliberately in your usual editor if you want to analyze one subject rather than the whole composition.</p><p>The browser also decodes and renders the source before this code reads its canvas pixels. These hex values describe the sample produced here. They are not a report of the file’s original color profile or a print-production specification.</p><p>The tool takes static PNG and JPEG inputs and exports data, not a recolored image. If a file cannot be decoded, it shows an error and clears the previous result. For a palette intended for an interface, test the chosen text and background combinations separately; frequency in an image says nothing about readability.</p><p>A useful next step is to select two or three swatches, give them jobs in your design and adjust them while viewing the actual layout. Keep the original image nearby: the numbers are a starting point for a visual decision.</p></section>
+<section id="sources"><h2>Sources and scope</h2><p>MDN API documentation checked December 24, 2026:</p><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/getImageData">getImageData: canvas pixels, formats, color spaces and origin restrictions</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/drawImage">drawImage: drawing and scaling image sources</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static">createObjectURL: blob URLs and releasing them</a></li></ul><p>The grouping rules, fixtures and user interface are authored for this article. All reported test counts refer to those fixtures; no generative model, perceptual palette benchmark or photo library was used.</p></section></article><aside class="toc" aria-label="On this page"><div class="label">ON THIS PAGE</div><a href="#try">Try the tool</a><a href="#use">A starting point</a><a href="#pipeline">The pixel pipeline</a><a href="#buckets">Color buckets</a><a href="#checks">Actual checks</a><a href="#limits">Read the result</a><a href="#sources">Sources</a></aside></div><footer><div>© 2026 Tetri Blog · Notes on practical tech and tools</div><div><a href="https://github.com/tetricai/tetri.github.io">Source repository ↗</a></div></footer></div><script>(() => {
+  const canvas = document.getElementById('sample-canvas');
+  const ctx = canvas.getContext('2d', {willReadFrequently: true});
+  const input = document.getElementById('image-file');
+  const sampleButton = document.getElementById('load-sample');
+  const status = document.getElementById('palette-status');
+  const list = document.getElementById('palette-list');
+  const output = document.getElementById('palette-json');
+  const download = document.getElementById('palette-download');
+  let exportURL;
+
+  function clearResult() {
+    list.replaceChildren();
+    output.textContent = '';
+    download.removeAttribute('href');
+    download.setAttribute('aria-disabled', 'true');
+    if (exportURL) URL.revokeObjectURL(exportURL);
+    exportURL = undefined;
+  }
+
+  function analyze(label) {
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    const buckets = new Map();
+    let retained = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 128) continue;
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const key = ((r >> 5) << 6) | ((g >> 5) << 3) | (b >> 5);
+      const bucket = buckets.get(key) || {key, count: 0, r: 0, g: 0, b: 0};
+      bucket.count++;
+      bucket.r += r; bucket.g += g; bucket.b += b;
+      buckets.set(key, bucket);
+      retained++;
+    }
+    const colors = [...buckets.values()]
+      .sort((a, b) => b.count - a.count || a.key - b.key)
+      .slice(0, 6)
+      .map(bucket => {
+        const rgb = ['r', 'g', 'b'].map(c => Math.round(bucket[c] / bucket.count));
+        return {
+          hex: '#' + rgb.map(c => c.toString(16).padStart(2, '0')).join(''),
+          pixels: bucket.count,
+          percent: Number((100 * bucket.count / retained).toFixed(2)),
+        };
+      });
+    const result = {
+      sample_width: canvas.width, sample_height: canvas.height,
+      retained_pixels: retained,
+      ignored_pixels: canvas.width * canvas.height - retained,
+      alpha_threshold: 128, channel_bucket_size: 32,
+      colors,
+    };
+    clearResult();
+    for (const color of colors) {
+      const item = document.createElement('li');
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.style.backgroundColor = color.hex;
+      chip.setAttribute('aria-hidden', 'true');
+      const text = document.createElement('span');
+      text.textContent = `${color.hex} · ${color.percent}%`;
+      item.append(chip, text);
+      list.append(item);
+    }
+    const json = JSON.stringify(result, null, 2);
+    output.textContent = json;
+    exportURL = URL.createObjectURL(new Blob([json], {type: 'application/json'}));
+    download.href = exportURL;
+    download.setAttribute('aria-disabled', 'false');
+    status.textContent = retained
+      ? `${label}: ${canvas.width} × ${canvas.height} sample; ${retained} retained pixels; showing ${colors.length} colors.`
+      : `${label}: no pixels reached the alpha threshold. Try an opaque image.`;
+  }
+
+  function loadSample() {
+    input.value = '';
+    canvas.width = 96; canvas.height = 64;
+    ctx.fillStyle = '#345a40'; ctx.fillRect(0, 0, 48, 64);
+    ctx.fillStyle = '#e7a16b'; ctx.fillRect(48, 0, 48, 32);
+    ctx.fillStyle = '#faf9f5'; ctx.fillRect(48, 32, 48, 32);
+    analyze('Authored three-color sample');
+  }
+
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    if (!file) return;
+    clearResult();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    input.disabled = true; sampleButton.disabled = true;
+    status.textContent = 'Reading the selected file…';
+    let fileURL;
+    try {
+      if (!['image/png', 'image/jpeg'].includes(file.type)) {
+        throw new Error('Choose a static PNG or JPEG image.');
+      }
+      if (file.size > 10 * 1024 * 1024) throw new Error('Choose a file smaller than 10 MiB.');
+      fileURL = URL.createObjectURL(file);
+      const image = new Image();
+      image.src = fileURL;
+      await image.decode();
+      const scale = Math.min(1, 96 / image.naturalWidth, 96 / image.naturalHeight);
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+      analyze('Selected image');
+    } catch (error) {
+      status.textContent = `Could not read this image. ${error.message}`;
+    } finally {
+      if (fileURL) URL.revokeObjectURL(fileURL);
+      input.disabled = false; sampleButton.disabled = false;
+    }
+  });
+  sampleButton.addEventListener('click', loadSample);
+  window.addEventListener('pagehide', () => {
+    if (exportURL) URL.revokeObjectURL(exportURL);
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) analyze('Restored image');
+  });
+  loadSample();
+})();
+</script></body></html>
