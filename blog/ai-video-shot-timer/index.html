@@ -1,0 +1,155 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build a Shot Timer for Your AI Video Storyboard | Tetri Blog</title><meta name="description" content="Plan shot lengths in whole frames, see consecutive start and end positions, and export a JSON shot list with a working browser calculator."><meta name="author" content="tetricai"><link rel="canonical" href="https://tetricai.github.io/tetri.github.io/blog/ai-video-shot-timer/"><meta property="og:url" content="https://tetricai.github.io/tetri.github.io/blog/ai-video-shot-timer/"><meta property="og:title" content="Build a Shot Timer for Your AI Video Storyboard"><meta property="og:description" content="Plan shot lengths in whole frames, see consecutive start and end positions, and export a JSON shot list with a working browser calculator."><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><style>
+    :root{color-scheme:light;--paper:#faf9f5;--ink:#242b26;--muted:#657067;--green:#345a40;--line:#dce0d5;--soft:#edf1e8}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9}a{color:var(--green);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #8fa680;outline-offset:5px}.skip{position:absolute;left:12px;top:-80px;background:white;padding:8px 16px;z-index:9}.skip:focus{top:12px}.wrap{max-width:1120px;margin:auto;padding:0 36px}.top{display:flex;justify-content:space-between;align-items:center;padding-top:24px;padding-bottom:22px;border-bottom:1px solid var(--line)}.brand{font-size:19px;font-weight:750;text-decoration:none;letter-spacing:-.5px}.brand span{color:var(--muted);font-weight:400;margin-left:8px}.top nav{font-size:13px;display:flex;gap:24px}.top nav a{text-decoration:none}.hero{padding:64px 0 40px;max-width:850px}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--green);font-weight:650}.hero h1{font-size:clamp(30px,4vw,48px);font-weight:720;line-height:1.35;letter-spacing:-1.3px;margin:18px 0 22px}.hero .lead{font-size:18px;color:var(--muted);max-width:710px;line-height:1.85}.meta{font-size:12px;color:var(--muted);margin-top:23px;display:flex;gap:18px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:minmax(0,790px) 180px;gap:64px;align-items:start}article{min-width:0;padding-bottom:64px}article>section{margin-top:42px}h2{font-size:25px;line-height:1.55;margin:0 0 18px;letter-spacing:-.4px}h3{font-size:19px;margin:28px 0 10px}p{margin:0 0 18px}strong{font-weight:680}.note{padding:20px 24px;background:var(--soft);border-left:3px solid #819571;font-size:14px;margin:0 0 30px}.note p:last-child{margin-bottom:0}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.choice{padding:18px;border:1px solid var(--line);border-radius:8px}.choice small{font-size:11px;color:var(--muted)}.choice strong{display:block;font-size:15px;margin:5px 0}.choice p{font-size:13px;color:var(--muted);line-height:1.8;margin:0}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:20px 0}.table-wrap:focus-visible{outline:3px solid #8fa680}table{border-collapse:collapse;width:100%;font-size:13px;min-width:620px;text-align:left}caption{text-align:left;padding:13px 16px;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:650;font-size:12px}td,th{padding:15px 16px;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.85}tr:last-child td{border-bottom:0}td:first-child{min-width:114px;font-weight:650}td:nth-child(2){min-width:190px}td:nth-child(3){min-width:95px}.source{font-size:12px;color:var(--muted)}.toc{position:sticky;top:28px;padding-top:6px;font-size:12px}.toc .label{font-size:11px;letter-spacing:1.5px;color:var(--muted);margin-bottom:12px}.toc a{display:block;text-decoration:none;padding:6px 0;color:var(--muted)}.toc a:hover{color:var(--green)}.toc .issue{margin-top:25px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);line-height:1.8}ul,ol{padding-left:22px;margin:0 0 20px}li{padding-left:4px;margin-bottom:8px}.faq{border-top:1px solid var(--line);padding:20px 0 4px}.faq h3{font-size:17px;margin:0 0 10px}.faq p{font-size:14px}.sources{font-size:13px;columns:2;column-gap:30px}.sources li{break-inside:avoid;margin-bottom:10px}footer{border-top:1px solid var(--line);padding:26px 0 36px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}.back{font-size:13px}section{scroll-margin-top:25px}
+    @media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.toc{display:none}.hero{padding-top:44px}.wrap{max-width:860px}}
+    @media(max-width:600px){.wrap{padding-left:20px;padding-right:20px}.top{padding-top:18px;padding-bottom:18px}.brand{font-size:17px}.brand span{margin-left:5px}.top nav{gap:14px;font-size:12px}.hero{padding:35px 0 28px}.hero h1{letter-spacing:-.7px;margin-top:14px}.hero .lead{font-size:16px}.choices{grid-template-columns:1fr}.choice{padding:14px 17px}.choice strong{margin:2px 0}.note{padding:16px 18px}h2{font-size:22px}article>section{margin-top:34px}.sources{columns:1}footer{display:block}footer div+div{margin-top:6px}.table-wrap{margin-left:-4px;margin-right:-4px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.top nav,.toc,.skip{display:none}.layout{display:block}.wrap{max-width:none;padding:0}.hero{padding:20px 0}body{background:white;font-size:11pt}.table-wrap{overflow:visible}table{min-width:0}a{color:inherit}.choices{break-inside:avoid}}
+  pre{overflow:auto;padding:18px;background:#edf1e8;border:1px solid #dce0d5;border-radius:8px;font-size:13px;line-height:1.65;max-width:100%}code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}blockquote{margin:20px 0;padding:18px 24px;border-left:3px solid #819571;background:#edf1e8}.hero h1{text-wrap:balance}.timer{border:1px solid var(--line);border-radius:10px;padding:20px;background:#f4f5ef}.timer label{display:block;font-size:12px;font-weight:600;min-width:0}.timer input,.timer select{display:block;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #87958a;border-radius:5px;min-height:44px;padding:8px;width:100%;margin-top:5px}.timer .fps-label{max-width:190px;margin-bottom:18px}.shot-entry{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:12px;align-items:end;padding:14px 0;border-top:1px solid var(--line)}.timer button{font:inherit;font-size:13px;min-height:44px;padding:8px 14px;border:1px solid #87958a;border-radius:5px;background:white;color:var(--green);cursor:pointer}.timer button:disabled{opacity:.5;cursor:default}.timer-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.timer #download-plan{background:var(--green);color:white}.timer #plan-summary{font-weight:650;font-size:14px;margin-top:20px}.timer #plan-error{color:#842b20;font-size:14px}.timer details{font-size:13px}.timer summary{cursor:pointer}.timer .table-wrap{background:white}.timer td{overflow-wrap:anywhere}.timer td:nth-last-child(-n+2){white-space:nowrap}.timer pre{max-height:340px;margin-bottom:0}.timer input:focus-visible,.timer select:focus-visible,.timer button:focus-visible{outline:3px solid #8fa680;outline-offset:3px}@media(max-width:600px){.timer{padding:14px}.shot-entry{grid-template-columns:minmax(0,1fr) 95px}.shot-entry button{grid-column:1/-1;justify-self:start}.timer .table-wrap{margin-left:0;margin-right:0}}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Build a Shot Timer for Your AI Video Storyboard", "description": "Plan shot lengths in whole frames, see consecutive start and end positions, and export a JSON shot list with a working browser calculator.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "en", "author": {"@type": "Person", "name": "tetricai", "url": "https://github.com/tetricai"}, "mainEntityOfPage": "https://tetricai.github.io/tetri.github.io/blog/ai-video-shot-timer/"}</script></head><body><a class="skip" href="#article">Skip to content</a><div class="wrap"><header class="top"><a class="brand" href="../">Tetri<span>Blog</span></a><nav aria-label="Main navigation"><a href="../">Articles</a><a href="../../">Todo list ↗</a><a href="https://github.com/tetricai">GitHub ↗</a></nav></header><div class="hero"><div class="eyebrow">AI VIDEO PROJECT / PLAN THE CUTS</div><h1>Build a Shot Timer for Your AI Video Storyboard</h1><p class="lead">Give each shot a little room. Turn frame counts into a timing plan, then take a JSON copy into your next round of planning.</p><div class="meta"><span>By tetricai</span><time datetime="2026-12-28">Published / checked: December 28, 2026</time><span>Storyboards · Frames · Browser tool</span></div></div><div class="layout"><article id="article"><section id="start"><h2>Put a duration beside each shot before generating clips</h2><p>A storyboard tells you what happens in each shot. A timing plan asks how much room each action needs, and how the shots fit together. This small calculator turns a list of frame counts into consecutive positions on a simple timeline.</p><p>Start with the three-shot example below: establish a desk, follow a rolling pencil, then hold on a notebook. At 24 frames per second, its 48, 72 and 36 frames add up to 156 frames, or 6.5 seconds. Those are authored planning choices, not measurements from generated footage.</p><p>Edit the titles and frame counts, choose 24, 25 or 30 fps, then download the plan as JSON. All timing calculations run in this page. The calculator does not send your shot entries to an AI service, and it does not save them after a reload.</p></section>
+<section id="calculator"><h2>Try the shot timer</h2><div id="shot-timer" class="timer"><p class="source">Whole-frame planning only. Changing fps keeps the frame counts and changes the duration in seconds.</p><label class="fps-label">Timeline frame rate<select id="plan-fps"><option value="24">24 fps</option><option value="25">25 fps</option><option value="30">30 fps</option></select></label><div id="shot-inputs"></div><div class="timer-actions"><button type="button" id="add-shot">Add shot</button><button type="button" id="reset-plan">Reset example</button><button type="button" id="download-plan">Download JSON</button></div><p id="plan-error" role="status" hidden></p><p id="plan-summary" aria-live="polite"></p><div class="table-wrap" tabindex="0" role="region" aria-label="Calculated shot positions"><table><caption>HH:MM:SS:FF positions; the Out position is exclusive</caption><thead><tr><th>Shot</th><th>Title</th><th>Frames</th><th>In</th><th>Out</th></tr></thead><tbody id="plan-preview"></tbody></table></div><details><summary>View the exported JSON</summary><pre><code id="plan-json"></code></pre></details><noscript><p>Enable JavaScript to use the calculator. The worked example below can be read without it.</p></noscript></div></section>
+<section id="frames"><h2>Count frames first, then express the time</h2><p>The calculator adds integers rather than repeatedly rounding decimal seconds. For this tool, duration in seconds is simply <code>total frames / fps</code>. The displayed seconds are rounded to six decimal places; the frame counts in the JSON remain integers.</p><p>Its time display uses <code>HH:MM:SS:FF</code>: hours, minutes, seconds and the frame position within that second. At 24 fps, <code>00:00:06:12</code> means six seconds plus twelve frames, or 6.5 seconds. The final pair is not a fraction written in hundredths.</p><p>The supported rates are exactly 24, 25 and 30 fps. This calculator does not handle fractional frame rates such as 23.976 or 29.97, or drop-frame timecode. Match its rate to the simple timeline you intend to plan.</p></section>
+<section id="boundaries"><h2>Why one shot’s Out is the next shot’s In</h2><p>The first example shot occupies frame positions 0 through 47. Its exclusive end is 48, which is also the next shot’s start. Writing that boundary once avoids adding a frame twice.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Worked example of exclusive frame boundaries"><table><caption>Authored example at 24 fps</caption><thead><tr><th>Shot</th><th>Length</th><th>Start frame</th><th>Exclusive end</th></tr></thead><tbody><tr><td>Desk</td><td>48 frames / 2 seconds</td><td>0</td><td>48</td></tr><tr><td>Pencil</td><td>72 frames / 3 seconds</td><td>48</td><td>120</td></tr><tr><td>Notebook</td><td>36 frames / 1.5 seconds</td><td>120</td><td>156</td></tr></tbody></table></div><p>The JSON uses the same convention: <code>endFrame - startFrame</code> equals a shot’s <code>frames</code>. These positions describe a straight sequence of cuts. Overlaps, dissolves and source-clip handles would require an expanded plan.</p></section>
+<section id="generation"><h2>Use the plan as a brief for generation and editing</h2><p>Give each shot one clear action. In the desk example, the first shot establishes the setting, the middle shot carries the movement, and the last shot gives the viewer a moment to register the notebook. If the middle action feels rushed, give it more frames and watch the total change.</p><p>A timing plan is not a promise that a video generator will deliver an exact number of usable frames. Keep the generator’s supported durations separate from the length you want to use in the edit. After generation, review the actual clip, choose a usable section and adjust the plan if the action needs more room.</p><p>Changing the calculator from 24 to 30 fps leaves the example at 156 frames, but changes its planned duration to 5.2 seconds. It does not convert a video or preserve the previous duration automatically. Decide whether your intent is to keep the number of frames or the amount of elapsed time before changing your real editing timeline.</p><p>The downloaded JSON is a readable planning record, not a project file for a particular editor. It contains the selected <code>fps</code>, <code>totalFrames</code>, and each shot’s title, length and boundaries. No editing-application import was tested.</p></section>
+<section id="implementation"><h2>What the browser is doing</h2><p>Each frame field is a <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number">number input</a> with a required value, a minimum of 1, a maximum of 1,000,000 and a step of 1. The script also checks for a whole number before calculating. Blank titles, invalid counts and an empty shot list clear the preview and disable export.</p><p>The page supports up to 20 shots. Titles are trimmed for the plan and inserted into the preview as text, so characters such as <code>&lt;</code> and <code>&amp;</code> remain part of the label. Reset restores the three-shot example and 24 fps.</p><p>For the download, the script serializes the current valid plan into a <a href="https://developer.mozilla.org/en-US/docs/Web/API/Blob">Blob</a>, creates a temporary <a href="https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static">object URL</a> and starts a JSON download. It then releases that URL. The exported file contains the plan itself, without model output or media.</p></section>
+<section id="checks"><h2>Checks behind this example</h2><p>The browser checks covered the default 156-frame plan, changing its frame rate, editing a title, adding and removing shots, resetting, and downloading the actual JSON. Invalid frame counts and an empty list were checked to ensure that they do not export a stale plan.</p><p>These checks establish how this calculator behaves. They do not demonstrate an AI model’s timing accuracy, a generated clip’s quality or an editor’s import support.</p></section>
+<section id="sources"><h2>Sources and scope</h2><ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number">MDN: number inputs, range limits and step validation</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Blob">MDN: Blob</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static">MDN: URL.createObjectURL and releasing object URLs</a></li></ul><p>Sources checked December 28, 2026. The shot choices and timing example are authored for this article. No video was generated, uploaded, retimed or imported into an editor.</p></section></article><aside class="toc" aria-label="On this page"><div class="label">ON THIS PAGE</div><a href="#start">Plan the duration</a><a href="#calculator">Try the timer</a><a href="#frames">Frames and time</a><a href="#boundaries">Exclusive boundaries</a><a href="#generation">Use the plan</a><a href="#implementation">How it works</a><a href="#checks">Browser checks</a><a href="#sources">Sources</a></aside></div><footer><div>© 2026 Tetri Blog · Notes on practical tech and tools</div><div><a href="https://github.com/tetricai/tetri.github.io">Source repository ↗</a></div></footer></div><script>(() => {
+  const root = document.querySelector('#shot-timer');
+  const list = root.querySelector('#shot-inputs');
+  const fpsInput = root.querySelector('#plan-fps');
+  const summary = root.querySelector('#plan-summary');
+  const error = root.querySelector('#plan-error');
+  const preview = root.querySelector('#plan-preview');
+  const json = root.querySelector('#plan-json');
+  const add = root.querySelector('#add-shot');
+  const download = root.querySelector('#download-plan');
+  let plan = null;
+  const example = [
+    { title: 'Establish the desk', frames: 48 },
+    { title: 'Follow the rolling pencil', frames: 72 },
+    { title: 'Hold on the notebook', frames: 36 }
+  ];
+
+  function timecode(frame, fps) {
+    const seconds = Math.floor(frame / fps);
+    return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60,
+      seconds % 60, frame % fps].map(n => String(n).padStart(2, '0')).join(':');
+  }
+
+  function appendShot(title, frames) {
+    const entry = document.createElement('div');
+    entry.className = 'shot-entry';
+    const titleLabel = document.createElement('label');
+    const titleText = document.createElement('span');
+    const titleInput = document.createElement('input');
+    titleInput.className = 'shot-title';
+    titleInput.type = 'text';
+    titleInput.maxLength = 100;
+    titleInput.required = true;
+    titleInput.value = title;
+    titleLabel.append(titleText, titleInput);
+    const framesLabel = document.createElement('label');
+    const framesText = document.createElement('span');
+    framesText.textContent = 'Frames';
+    const framesInput = document.createElement('input');
+    framesInput.className = 'shot-frames';
+    framesInput.type = 'number';
+    framesInput.min = '1';
+    framesInput.max = '1000000';
+    framesInput.step = '1';
+    framesInput.required = true;
+    framesInput.value = String(frames);
+    framesLabel.append(framesText, framesInput);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'remove-shot';
+    remove.textContent = 'Remove';
+    remove.addEventListener('click', () => {
+      const previous = entry.previousElementSibling || entry.nextElementSibling;
+      entry.remove();
+      refresh();
+      (previous?.querySelector('input') || add).focus();
+    });
+    entry.append(titleLabel, framesLabel, remove);
+    list.append(entry);
+    refresh();
+    return titleInput;
+  }
+
+  function refresh() {
+    plan = null;
+    const entries = [...list.children];
+    add.disabled = entries.length >= 20;
+    entries.forEach((entry, i) => {
+      entry.querySelector('label span').textContent = `Shot ${i + 1} title`;
+      entry.querySelector('.shot-frames').setAttribute('aria-label', `Shot ${i + 1} frames`);
+      entry.querySelector('button').setAttribute('aria-label', `Remove shot ${i + 1}`);
+    });
+    const fps = Number(fpsInput.value);
+    let issue = '';
+    if (![24, 25, 30].includes(fps)) issue = 'Choose 24, 25 or 30 fps.';
+    else if (!entries.length) issue = 'Add at least one shot.';
+    else if (entries.length > 20) issue = 'Use no more than 20 shots.';
+    const shots = [];
+    let total = 0;
+    for (const [i, entry] of entries.entries()) {
+      const titleInput = entry.querySelector('.shot-title');
+      const framesInput = entry.querySelector('.shot-frames');
+      const title = titleInput.value.trim();
+      const frames = framesInput.valueAsNumber;
+      if (!issue && (!title || title.length > 100)) issue = `Give shot ${i + 1} a title of 1–100 characters.`;
+      if (!issue && (!framesInput.validity.valid || !Number.isInteger(frames) || frames < 1 || frames > 1000000)) {
+        issue = `Shot ${i + 1} needs a whole frame count from 1 to 1,000,000.`;
+      }
+      shots.push({title, frames, startFrame: total, endFrame: total + frames});
+      total += frames;
+    }
+    error.textContent = issue;
+    error.hidden = !issue;
+    preview.replaceChildren();
+    if (issue) {
+      summary.textContent = 'Fix the entries to calculate a plan.';
+      json.textContent = 'No valid plan to export.';
+      download.disabled = true;
+      return;
+    }
+    plan = {fps, totalFrames: total, shots};
+    summary.textContent = `${shots.length} shots · ${total} frames · ${Number((total / fps).toFixed(6))} seconds · ${timecode(total, fps)}`;
+    for (const [i, shot] of shots.entries()) {
+      const row = document.createElement('tr');
+      for (const value of [i + 1, shot.title, shot.frames, timecode(shot.startFrame, fps), timecode(shot.endFrame, fps)]) {
+        const cell = document.createElement('td');
+        cell.textContent = String(value);
+        row.append(cell);
+      }
+      preview.append(row);
+    }
+    json.textContent = JSON.stringify(plan, null, 2);
+    download.disabled = false;
+  }
+
+  root.addEventListener('input', refresh);
+  fpsInput.addEventListener('change', refresh);
+  add.addEventListener('click', () => {
+    if (list.children.length < 20) appendShot('New shot', Number(fpsInput.value)).focus();
+  });
+  function reset() {
+    list.replaceChildren();
+    fpsInput.value = '24';
+    example.forEach(shot => appendShot(shot.title, shot.frames));
+    refresh();
+  }
+  root.querySelector('#reset-plan').addEventListener('click', reset);
+  download.addEventListener('click', () => {
+    if (!plan) return;
+    const blob = new Blob([JSON.stringify(plan, null, 2) + '\n'], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'shot-plan.json';
+    root.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  reset();
+})();
+</script></body></html>
